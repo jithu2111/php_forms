@@ -1,0 +1,101 @@
+body {
+    background-color: #39275B;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 50px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+}
+
+.container {
+    background-color: white;
+    border: 8px solid #D8C858;
+    max-width: 600px;
+    padding: 30px 40px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+h1 {
+    text-align: center;
+    font-size: 28px;
+    margin: 0 0 20px 0;
+    font-weight: bold;
+}
+
+.intro-text {
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.separator {
+    border-top: 2px solid #D8C858;
+    margin: 25px 0;
+}
+
+h2 {
+    text-align: center;
+    font-size: 22px;
+    margin: 20px 0 25px 0;
+    font-weight: bold;
+}
+
+form {
+    font-size: 14px;
+}
+
+dl {
+    margin: 0;
+    padding: 0;
+}
+
+dt {
+    margin-bottom: 5px;
+    font-weight: normal;
+}
+
+dd {
+    margin: 0 0 15px 0;
+    padding: 0;
+}
+
+input[type="text"],
+select {
+    font-size: 14px;
+    padding: 2px 4px;
+    border: 1px solid #999;
+}
+
+input[type="text"] {
+    width: 200px;
+}
+
+select {
+    width: 207px;
+}
+
+input[type="radio"] {
+    margin-right: 3px;
+}
+
+label {
+    margin-right: 15px;
+}
+
+.submit-container {
+    margin-top: 20px;
+}
+
+input[type="submit"] {
+    font-size: 14px;
+    padding: 5px 10px;
+    border: 1px solid #999;
+    background-color: #f0f0f0;
+    cursor: pointer;
+}
+
+input[type="submit"]:hover {
+    background-color: #e0e0e0;
+}
