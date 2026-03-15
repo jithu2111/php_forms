@@ -99,3 +99,12 @@ input[type="submit"] {
 input[type="submit"]:hover {
     background-color: #e0e0e0;
 }
+
+.container-large {
+    background-color: white;
+    border: 8px solid #D8C858;
+    max-width: 800px;
+    min-width: 700px;
+    padding: 40px 60px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
