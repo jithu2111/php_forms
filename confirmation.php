@@ -9,7 +9,7 @@
     // Validate that all required fields are filled
     $name = trim($_POST['name'] ?? '');
     $section = trim($_POST['section'] ?? '');
-    $cardnumber = trim($_POST['cardnumber'] ?? '');
+    $cardnumber = preg_replace('/\s+/', '', $_POST['cardnumber'] ?? ''); // Remove all spaces
     $cardtype = trim($_POST['cardtype'] ?? '');
 
     // Check if any field is empty
@@ -22,6 +22,31 @@
         </div>
         <?php
         exit; // Stop processing
+    }
+
+    // Format validation
+    $errors = [];
+    if (!preg_match('/^[A-Z]{2}$/', $section)) {
+        $errors[] = 'Section must be two uppercase letters (for example, MA).';
+    }
+    if (!preg_match('/^\d{16}$/', $cardnumber)) {
+        $errors[] = 'Card number must be exactly 16 digits.';
+    }
+
+    // If validation fails, show error and stop
+    if (!empty($errors)) {
+        ?>
+        <div class="container-large">
+            <h1>Submission Error</h1>
+            <ul>
+                <?php foreach ($errors as $err) {
+                    echo '<li>' . htmlspecialchars($err) . '</li>';
+                } ?>
+            </ul>
+            <p><a href="buyagrade.html">Try again?</a></p>
+        </div>
+        <?php
+        exit;
     }
     ?>
 
@@ -46,6 +71,10 @@
         // Save form data to suckers.html
         $line = $name . ';' . $section . ';' . $cardnumber . ';' . $cardtype . PHP_EOL;
         file_put_contents('suckers.html', $line, FILE_APPEND);
+
+        // Append audit log entry
+        $audit = date('c') . ' | ACCEPTED | ' . $name . ' | ' . $section . PHP_EOL;
+        file_put_contents('submission_audit.log', $audit, FILE_APPEND);
         ?>
 
 
