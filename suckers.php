@@ -34,6 +34,9 @@
         }
         ?>
 
+        <div class="submit-container">
+            <a href="buyagrade.html"><input type="button" value="Back to Form"></a>
+        </div>
     </div>
 </body>
 </html>
